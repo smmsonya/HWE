@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="HelpWithEssay.org provides essay support, research paper assistance, editing, proofreading, and academic help for students." />
+  <title>HelpWithEssay — Essay Help Without the Deadline Drama</title>
+
+  <style>
+    :root {
+      --navy: #17213d;
+      --blue: #2857d8;
+      --blue-dark: #24489f;
+      --blue-soft: #eef3ff;
+      --orange: #ff7400;
+      --orange-soft: #fff1e5;
+      --text: #242b3a;
+      --muted: #667085;
+      --line: #dbe4ff;
+      --white: #ffffff;
+      --shadow: 0 22px 60px rgba(37, 74, 164, 0.14);
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--text);
+      background: #ffffff;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,.96);
+      border-top: 14px solid #353535;
+      border-bottom: 1px solid #edf0f7;
+      backdrop-filter: blur(10px);
+    }
+
+    .nav {
+      min-height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--blue);
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 900;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      font-size: 1rem;
+      border: 3px solid var(--blue);
+      padding: 8px 11px;
+      position: relative;
+    }
+
+    .brand span {
+      color: var(--orange);
+    }
+
+    .brand::after {
+      content: "✎";
+      position: absolute;
+      right: -20px;
+      top: -10px;
+      width: 26px;
+      height: 38px;
+      border: 3px solid var(--blue);
+      background: white;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      color: var(--orange);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      font-size: 1.04rem;
+      color: #171b28;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 25px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-blue {
+      color: white;
+      background: var(--blue-dark);
+      box-shadow: 0 0 0 6px #e6ecff;
+    }
+
+    .btn-soft {
+      color: var(--navy);
+      background: #e8eeff;
+    }
+
+    .btn-orange {
+      color: white;
+      background: var(--orange);
+      padding: 15px 30px;
+      box-shadow: 0 10px 24px rgba(255, 116, 0, .22);
+    }
+
+    .hero {
+      padding: 0 0 56px;
+    }
+
+    .hero-shell {
+      border-radius: 34px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(67,110,255,.18), transparent 24%),
+        radial-gradient(circle at 8% 88%, rgba(255,116,0,.12), transparent 25%),
+        linear-gradient(135deg, #eef3ff 0%, #f9fbff 50%, #dfe8ff 100%);
+      position: relative;
+      min-height: 700px;
+    }
+
+    .hero-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(120deg, transparent 0 12%, rgba(255,255,255,.55) 12.2% 12.4%, transparent 12.6% 100%),
+        linear-gradient(120deg, transparent 0 24%, rgba(255,255,255,.35) 24.2% 24.35%, transparent 24.5% 100%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 70px;
+      padding: 74px 64px 34px;
+      align-items: center;
+    }
+
+    .hero-copy h1 {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(2.6rem, 5vw, 4.55rem);
+      line-height: 1.07;
+      letter-spacing: -.045em;
+      max-width: 680px;
+    }
+
+    .hero-copy h1 span {
+      color: var(--blue);
+    }
+
+    .hero-copy p {
+      font-size: 1.2rem;
+      max-width: 650px;
+      margin: 28px 0 34px;
+      color: #30384d;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: .94rem;
+      font-weight: 700;
+    }
+
+    .badge {
+      background: rgba(255,255,255,.78);
+      border: 1px solid #d5e0ff;
+      padding: 10px 13px;
+      border-radius: 999px;
+    }
+
+    .calculator {
+      background: rgba(255,255,255,.94);
+      border: 1px solid #b7c8ff;
+      border-radius: 30px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .calculator::before {
+      content: "";
+      position: absolute;
+      inset: -15px;
+      border: 1px solid #9db4ff;
+      border-radius: 38px;
+      pointer-events: none;
+    }
+
+    .calc-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .calculator h2 {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 2rem;
+      letter-spacing: -.03em;
+      margin-bottom: 20px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 1rem;
+    }
+
+    .field select,
+    .field input {
+      width: 100%;
+      padding: 15px 17px;
+      border-radius: 999px;
+      border: 1px solid #b7c8ff;
+      background: #f3f6ff;
+      color: var(--text);
+      outline: none;
+    }
+
+    .field select:focus,
+    .field input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(40,87,216,.1);
+    }
+
+    .price-row {
+      margin-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .price {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .calc-note {
+      margin-top: 14px;
+      font-size: .78rem;
+      color: var(--muted);
+    }
+
+    .stats {
+      margin-top: -18px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .stat {
+      background: white;
+      padding: 26px 20px;
+      text-align: center;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.8rem;
+      color: var(--blue);
+      margin-bottom: 2px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    section {
+      padding: 86px 0;
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin: 0 auto 46px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--orange);
+      background: var(--orange-soft);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: .88rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(2.1rem, 4vw, 3.4rem);
+      line-height: 1.08;
+      letter-spacing: -.04em;
+      margin-bottom: 14px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #e0e6f5;
+      border-radius: 22px;
+      padding: 28px;
+      transition: .22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #b7c8ff;
+      box-shadow: var(--shadow);
+    }
+
+    .icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 1.4rem;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 1.22rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: .96rem;
+    }
+
+    .steps-section {
+      background: #f7f9ff;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .step {
+      background: white;
+      border: 1px solid #dfe6fb;
+      border-radius: 20px;
+      padding: 24px;
+      position: relative;
+    }
+
+    .step-num {
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 900;
+      font-size: 2.6rem;
+      color: rgba(40,87,216,.18);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .step h3 {
+      font-family: Arial, Helvetica, sans-serif;
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .review-layout {
+      display: grid;
+      grid-template-columns: .75fr 1.25fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .review-summary {
+      background: linear-gradient(145deg, var(--blue-dark), var(--blue));
+      color: white;
+      border-radius: 24px;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .review-summary h3 {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .review-summary p {
+      color: rgba(255,255,255,.82);
+    }
+
+    .stars {
+      color: #ffd066;
+      letter-spacing: 4px;
+      font-size: 1.2rem;
+      margin: 8px 0 18px;
+    }
+
+    .review-stack {
+      display: grid;
+      gap: 16px;
+    }
+
+    .review {
+      border: 1px solid #e0e6f5;
+      border-radius: 18px;
+      padding: 22px;
+      background: white;
+    }
+
+    .review-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 10px;
+    }
+
+    .review strong {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .review small {
+      color: var(--muted);
+    }
+
+    .review p {
+      color: #566079;
+    }
+
+    .cta {
+      padding-top: 24px;
+    }
+
+    .cta-box {
+      background:
+        radial-gradient(circle at 85% 18%, rgba(255,255,255,.15), transparent 22%),
+        linear-gradient(135deg, #183c99, #2d5ee0);
+      color: white;
+      border-radius: 28px;
+      padding: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .cta-box h2 {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 1.08;
+      letter-spacing: -.04em;
+    }
+
+    .cta-box p {
+      margin-top: 12px;
+      color: rgba(255,255,255,.82);
+      max-width: 650px;
+    }
+
+    footer {
+      padding: 38px 0 44px;
+      border-top: 1px solid #e8ecf6;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .review-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .service-grid,
+      .steps,
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-grid {
+        padding: 56px 34px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-actions .btn-soft {
+        display: none;
+      }
+
+      .brand {
+        font-size: .8rem;
+      }
+
+      .service-grid,
+      .steps,
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-grid {
+        padding: 44px 22px;
+      }
+
+      .price-row,
+      .cta-box {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .cta-box {
+        padding: 36px 24px;
+      }
+
+      section {
+        padding: 66px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home"><span>Help</span>WithEssay</a>
+
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#how">How it works</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-soft" href="https://helpwithessay.org/" target="_blank" rel="noopener">Sign In</a>
+        <a class="btn btn-blue" href="https://helpwithessay.org/" target="_blank" rel="noopener">Order Now</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-shell">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1>
+              Essay help that keeps your deadline
+              <span>from becoming a personality trait.</span>
+            </h1>
+
+            <p>
+              HelpWithEssay.org supports students with essays, research papers,
+              case studies, coursework, editing, proofreading, and other academic tasks.
+              Share your instructions, choose a deadline, and get clear support without the usual chaos.
+            </p>
+
+            <a class="btn btn-orange" href="https://helpwithessay.org/" target="_blank" rel="noopener">
+              Get More Info →
+            </a>
+
+            <div class="hero-badges">
+              <span class="badge">✓ Original work</span>
+              <span class="badge">✓ Deadline-focused</span>
+              <span class="badge">✓ 24/7 support</span>
+            </div>
+          </div>
+
+          <aside class="calculator">
+            <div class="calc-inner">
+              <h2>Estimate your order</h2>
+
+              <div class="field">
+                <label for="level">Academic level</label>
+                <select id="level">
+                  <option value="1">High School</option>
+                  <option value="1.18">College</option>
+                  <option value="1.38">University</option>
+                  <option value="1.7">Master's</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="paper">Type of paper</label>
+                <select id="paper">
+                  <option value="1">Essay</option>
+                  <option value="1.16">Research paper</option>
+                  <option value=".72">Editing & proofreading</option>
+                  <option value="1.22">Case study</option>
+                  <option value="1.12">Term paper</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="deadline">Deadline</label>
+                <select id="deadline">
+                  <option value="1">14 Days</option>
+                  <option value="1.13">7 Days</option>
+                  <option value="1.32">3 Days</option>
+                  <option value="1.62">24 Hours</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="pages">Quantity</label>
+                <input id="pages" type="number" min="1" value="1" />
+              </div>
+
+              <div class="price-row">
+                <div class="price" id="price">$6.99</div>
+                <a class="btn btn-blue" href="https://helpwithessay.org/" target="_blank" rel="noopener">Continue</a>
+              </div>
+
+              <p class="calc-note">Demo price calculator. Replace the values with the real pricing rules before launch.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <div class="container stats">
+        <div class="stats-grid">
+          <div class="stat"><strong>50+</strong><span>Subjects covered</span></div>
+          <div class="stat"><strong>24/7</strong><span>Customer support</span></div>
+          <div class="stat"><strong>Free</strong><span>Revision option</span></div>
+          <div class="stat"><strong>Secure</strong><span>Order process</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">What we can help with</div>
+          <h2>Academic support for more than just essays</h2>
+          <p>Choose the type of assistance that fits your assignment, deadline, and academic level.</p>
+        </div>
+
+        <div class="service-grid">
+          <article class="card">
+            <div class="icon">✍</div>
+            <h3>Essays</h3>
+            <p>Argumentative, descriptive, narrative, persuasive, and personal essays based on your brief.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">⌕</div>
+            <h3>Research papers</h3>
+            <p>Support with structure, research direction, arguments, citations, and final presentation.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">✓</div>
+            <h3>Editing & proofreading</h3>
+            <p>Grammar, style, clarity, formatting, and citation checks for an existing draft.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">▤</div>
+            <h3>Case studies & reports</h3>
+            <p>Organized analysis for business, social science, healthcare, and other disciplines.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">◫</div>
+            <h3>Presentations</h3>
+            <p>Clear slides, logical flow, concise content, and speaker-friendly structure.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">A</div>
+            <h3>Admissions writing</h3>
+            <p>Personal statements and application essays shaped around your story and goals.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps-section" id="how">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">How it works</div>
+          <h2>A simple process from brief to finished paper</h2>
+        </div>
+
+        <div class="steps">
+          <article class="step">
+            <div class="step-num">01</div>
+            <h3>Describe the task</h3>
+            <p>Add the topic, instructions, required format, files, and deadline.</p>
+          </article>
+
+          <article class="step">
+            <div class="step-num">02</div>
+            <h3>Confirm the order</h3>
+            <p>Review the details and complete payment through the secure checkout.</p>
+          </article>
+
+          <article class="step">
+            <div class="step-num">03</div>
+            <h3>Track progress</h3>
+            <p>Stay in touch, answer questions, and provide extra details when needed.</p>
+          </article>
+
+          <article class="step">
+            <div class="step-num">04</div>
+            <h3>Receive the result</h3>
+            <p>Download the completed work and request revisions when appropriate.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Student feedback</div>
+          <h2>What customers say about their experience</h2>
+          <p>The testimonials below are adapted from reviews currently displayed on HelpWithEssay.org.</p>
+        </div>
+
+        <div class="review-layout">
+          <div class="review-summary">
+            <h3>Built for stressed students</h3>
+            <div class="stars">★★★★★</div>
+            <p>
+              Customers often highlight clear structure, timely delivery, useful research,
+              and support for urgent academic tasks.
+            </p>
+          </div>
+
+          <div class="review-stack">
+            <article class="review">
+              <div class="review-head">
+                <div><strong>Daphne</strong><br><small>Philosophy essay</small></div>
+                <div class="stars">★★★★★</div>
+              </div>
+              <p>She described receiving a well-structured philosophy paper with strong arguments and said the result helped her earn an A.</p>
+            </article>
+
+            <article class="review">
+              <div class="review-head">
+                <div><strong>Brentley</strong><br><small>Environmental science</small></div>
+                <div class="stars">★★★★★</div>
+              </div>
+              <p>He praised the research depth, correct formatting, and on-time delivery of his environmental science paper.</p>
+            </article>
+
+            <article class="review">
+              <div class="review-head">
+                <div><strong>Julia</strong><br><small>Urgent order</small></div>
+                <div class="stars">★★★★★</div>
+              </div>
+              <p>She said an urgent paper was delivered within six hours and that the quality remained strong despite the short deadline.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Why HelpWithEssay</div>
+          <h2>Clear support, practical options, and fewer surprises</h2>
+        </div>
+
+        <div class="service-grid">
+          <article class="card">
+            <div class="icon">⌛</div>
+            <h3>Fast assistance</h3>
+            <p>Options for longer projects and urgent deadlines, depending on the assignment.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">$</div>
+            <h3>Transparent pricing</h3>
+            <p>Pricing is based on academic level, deadline, paper type, and length.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">↻</div>
+            <h3>Revision support</h3>
+            <p>Customers can request adjustments when the delivered work needs changes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>Got an assignment and absolutely no desire to become one with your laptop?</h2>
+            <p>Share the details and check the available options on HelpWithEssay.org.</p>
+          </div>
+
+          <a class="btn btn-orange" href="https://helpwithessay.org/" target="_blank" rel="noopener">
+            Visit HelpWithEssay.org →
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>© <span id="year"></span> HelpWithEssay.org. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://helpwithessay.org/" target="_blank" rel="noopener">Terms</a>
+        <a href="https://helpwithessay.org/" target="_blank" rel="noopener">Privacy</a>
+        <a href="https://helpwithessay.org/" target="_blank" rel="noopener">Revision Policy</a>
+        <a href="https://helpwithessay.org/" target="_blank" rel="noopener">Contacts</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const level = document.getElementById("level");
+    const paper = document.getElementById("paper");
+    const deadline = document.getElementById("deadline");
+    const pages = document.getElementById("pages");
+    const price = document.getElementById("price");
+
+    function updatePrice() {
+      const base = 6.99;
+      const amount =
+        base *
+        Number(level.value) *
+        Number(paper.value) *
+        Number(deadline.value) *
+        Math.max(1, Number(pages.value || 1));
+
+      price.textContent = `$${amount.toFixed(2)}`;
+    }
+
+    [level, paper, deadline, pages].forEach((item) => {
+      item.addEventListener("change", updatePrice);
+      item.addEventListener("input", updatePrice);
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    updatePrice();
+  </script>
+</body>
+</html>
